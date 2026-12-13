@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Egariums Bulk Publisher for Printify
  * Description: Select existing Printify products and publish them together to a connected WooCommerce channel.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce

@@ -56,7 +56,7 @@ function ajax() {
 }
 
 function assets() {
-	wp_enqueue_script( 'egbp-panel', plugins_url( 'panel.js', __FILE__ ), array( 'wp-i18n' ), '2.0.0', true );
+	wp_enqueue_script( 'egbp-panel', plugins_url( 'panel.js', __FILE__ ), array( 'wp-i18n' ), '2.1.0', true );
 	wp_set_script_translations( 'egbp-panel', 'egariums-bulk-publisher-for-printify' );
 	wp_localize_script( 'egbp-panel', 'egbpPanel', array(
 		'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'egbp_panel' ),
@@ -96,7 +96,22 @@ function screen() {
 		<h2><?php esc_html_e( 'Batch results', 'egariums-bulk-publisher-for-printify' ); ?></h2>
 		<p id="egbp-progress" role="status"></p><ul id="egbp-results"></ul>
 		<button type="button" class="button" id="egbp-check"><?php esc_html_e( 'Check pending results', 'egariums-bulk-publisher-for-printify' ); ?></button>
-		<p id="egbp-pro" hidden><?php esc_html_e( 'Preparing these products one by one? Bulk Publisher Pro can apply a design to an entire product category.', 'egariums-bulk-publisher-for-printify' ); ?></p>
+	</section>
+	<section class="card" aria-labelledby="egbp-pro-heading">
+		<h2 id="egbp-pro-heading"><?php esc_html_e( 'Create a whole collection from one design with Bulk Publisher Pro', 'egariums-bulk-publisher-for-printify' ); ?></h2>
+		<p><?php esc_html_e( 'Use this free edition to send products you have already prepared in Printify. Bulk Publisher Pro is a separate paid plugin that also turns your artwork into new Printify products before publishing them.', 'egariums-bulk-publisher-for-printify' ); ?></p>
+		<p><a class="button button-secondary" href="<?php echo esc_url( 'https://bulkpublisher.com/#demo' ); ?>"><?php esc_html_e( 'Watch the 1-minute Pro demo', 'egariums-bulk-publisher-for-printify' ); ?></a>
+		<a class="button button-link" href="<?php echo esc_url( 'https://bulkpublisher.com/pricing/' ); ?>"><?php esc_html_e( 'View Pro plans', 'egariums-bulk-publisher-for-printify' ); ?></a></p>
+		<details>
+			<summary><?php esc_html_e( 'How the Pro workflow works', 'egariums-bulk-publisher-for-printify' ); ?></summary>
+			<ol>
+				<li><?php esc_html_e( 'Choose your WooCommerce-connected Printify shop. Browse the catalog and select individual models or an entire category.', 'egariums-bulk-publisher-for-printify' ); ?></li>
+				<li><?php esc_html_e( 'Add your designs. Review how each design fits compatible print areas and choose a single image or a repeating pattern where supported.', 'egariums-bulk-publisher-for-printify' ); ?></li>
+				<li><?php esc_html_e( 'Review providers, variants and retail prices. Use a price reference or a store margin, and add brand text on supported layouts.', 'egariums-bulk-publisher-for-printify' ); ?></li>
+				<li><?php esc_html_e( 'Start the batch. WordPress scheduled tasks can keep processing while the dashboard is closed. You can pause, resume or prioritize waiting work.', 'egariums-bulk-publisher-for-printify' ); ?></li>
+				<li><?php esc_html_e( 'Use the publication report to see which products are queued, which need attention and which WooCommerce has confirmed.', 'egariums-bulk-publisher-for-printify' ); ?></li>
+			</ol>
+		</details>
 	</section>
 	</div>
 	<?php

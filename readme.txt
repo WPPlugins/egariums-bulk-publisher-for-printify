@@ -4,7 +4,7 @@ Tags: printify, woocommerce, bulk publishing, print on demand
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -19,6 +19,10 @@ Only products without a linked sales-channel ID are listed. A locked product can
 Keep the screen open while the requests are sent. Each result distinguishes a request awaiting confirmation from a confirmed link reported by Printify. Use Check pending results to refresh. Selection and results are kept in this tab's session for the selected shop. Reopening the page in the same tab and choosing the same shop restores them when session storage is available.
 
 The plugin records send receipts in the WordPress database to prevent repeated requests from this installation. A timeout can occur after Printify receives a request. The plugin checks status before allowing another send. If a request remains unconfirmed for ten minutes and the product is unlocked, inspect Printify and WooCommerce. Only after verifying the previous attempt failed, mark it failed in the results, then explicitly retry. A confirmed link does not verify front-end visibility, inventory or layout.
+
+= Create products from your design with Bulk Publisher Pro =
+
+Bulk Publisher Pro is a separate paid plugin. It adds catalog selection by model or category, design placement on compatible print areas, provider and pricing controls, and a background queue with publication reporting. [Watch the one-minute Stariums demo](https://bulkpublisher.com/#demo) or [compare Pro plans](https://bulkpublisher.com/pricing/).
 
 == Installation ==
 
@@ -47,6 +51,9 @@ This edition publishes products you have already prepared in the selected Printi
 New requests are sent while the page is open. Printify may finish requests it has already received. Reopen the same tab and select the shop to check results or continue an interrupted selection.
 
 == Changelog ==
+
+= 2.1.0 =
+* Explain the separate Bulk Publisher Pro workflow within the plugin screen and link to the demo and plans.
 
 = 2.0.0 =
 * Select multiple existing Printify products for publication through the chosen WooCommerce channel.

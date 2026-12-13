@@ -65,7 +65,6 @@
 		}
 		const rows = Array.from(results.values());
 		el('progress').textContent = rows.length ? sprintf(__('Confirmed: %1$d · Awaiting confirmation: %2$d · Total: %3$d', 'egariums-bulk-publisher-for-printify'), rows.filter(r=>r.state==='linked').length, rows.filter(r=>['pending','review'].includes(r.state)).length, rows.length) : '';
-		el('pro').hidden = !rows.some(r => r.state === 'linked');
 		controls();
 	}
 	function controls() {

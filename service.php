@@ -30,7 +30,7 @@ function request( $token, $path, $fields = null ) {
 		'method'      => null === $fields ? 'GET' : 'POST',
 		'timeout'     => 18,
 		'redirection' => 0,
-		'user-agent'  => 'Egariums Bulk Publisher/2.0.0',
+		'user-agent'  => 'Egariums Bulk Publisher/2.1.0',
 		'headers'     => array( 'Authorization' => 'Bearer ' . $token, 'Accept' => 'application/json' ),
 	);
 	if ( null !== $fields ) {
