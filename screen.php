@@ -56,7 +56,8 @@ function ajax() {
 }
 
 function assets() {
-	wp_enqueue_script( 'egbp-panel', plugins_url( 'panel.js', __FILE__ ), array( 'wp-i18n' ), '2.1.0', true );
+	wp_enqueue_style( 'egbp-admin', plugins_url( 'admin.css', __FILE__ ), array(), '2.2.0' );
+	wp_enqueue_script( 'egbp-panel', plugins_url( 'panel.js', __FILE__ ), array( 'wp-i18n' ), '2.2.0', true );
 	wp_set_script_translations( 'egbp-panel', 'egariums-bulk-publisher-for-printify' );
 	wp_localize_script( 'egbp-panel', 'egbpPanel', array(
 		'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'egbp_panel' ),
@@ -72,6 +73,8 @@ function screen() {
 	<div class="wrap" id="egbp">
 	<h1>Egariums Bulk Publisher for Printify</h1>
 	<p><?php esc_html_e( 'Select existing Printify products and publish them to the WooCommerce channel of the shop you choose.', 'egariums-bulk-publisher-for-printify' ); ?></p>
+	<div class="egbp-layout">
+	<div class="egbp-flow">
 	<p id="egbp-message" role="status" aria-live="polite"></p>
 	<section id="egbp-connect" hidden>
 		<label for="egbp-token"><?php esc_html_e( 'Printify personal access token', 'egariums-bulk-publisher-for-printify' ); ?></label>
@@ -97,11 +100,21 @@ function screen() {
 		<p id="egbp-progress" role="status"></p><ul id="egbp-results"></ul>
 		<button type="button" class="button" id="egbp-check"><?php esc_html_e( 'Check pending results', 'egariums-bulk-publisher-for-printify' ); ?></button>
 	</section>
-	<section class="card" aria-labelledby="egbp-pro-heading">
-		<h2 id="egbp-pro-heading"><?php esc_html_e( 'Create a whole collection from one design with Bulk Publisher Pro', 'egariums-bulk-publisher-for-printify' ); ?></h2>
-		<p><?php esc_html_e( 'Use this free edition to send products you have already prepared in Printify. Bulk Publisher Pro is a separate paid plugin that also turns your artwork into new Printify products before publishing them.', 'egariums-bulk-publisher-for-printify' ); ?></p>
-		<p><a class="button button-secondary" href="<?php echo esc_url( 'https://bulkpublisher.com/#demo' ); ?>"><?php esc_html_e( 'Watch the 1-minute Pro demo', 'egariums-bulk-publisher-for-printify' ); ?></a>
-		<a class="button button-link" href="<?php echo esc_url( 'https://bulkpublisher.com/pricing/' ); ?>"><?php esc_html_e( 'View Pro plans', 'egariums-bulk-publisher-for-printify' ); ?></a></p>
+	</div>
+	<section class="egbp-pro-card" aria-labelledby="egbp-pro-heading">
+		<img class="egbp-pro-mark" src="<?php echo esc_url( plugins_url( 'pro-mark.png', __FILE__ ) ); ?>" width="56" height="56" alt="">
+		<p class="egbp-pro-name"><?php esc_html_e( 'Bulk Publisher Pro', 'egariums-bulk-publisher-for-printify' ); ?></p>
+		<h2 id="egbp-pro-heading"><?php esc_html_e( 'Turn one design into a collection', 'egariums-bulk-publisher-for-printify' ); ?></h2>
+		<p class="egbp-pro-intro"><?php esc_html_e( 'The free edition sends products you’ve already prepared. Pro is a separate paid plugin that also creates products from your design.', 'egariums-bulk-publisher-for-printify' ); ?></p>
+		<ul class="egbp-pro-benefits">
+			<li><?php esc_html_e( 'Choose a whole category from the Printify catalog', 'egariums-bulk-publisher-for-printify' ); ?></li>
+			<li><?php esc_html_e( 'Fit artwork and set prices for the batch', 'egariums-bulk-publisher-for-printify' ); ?></li>
+			<li><?php esc_html_e( 'Publish in the background and track results', 'egariums-bulk-publisher-for-printify' ); ?></li>
+		</ul>
+		<div class="egbp-pro-links">
+			<a class="egbp-demo" href="<?php echo esc_url( 'https://bulkpublisher.com/#demo' ); ?>"><?php esc_html_e( 'Watch the 1-minute Pro demo', 'egariums-bulk-publisher-for-printify' ); ?></a>
+			<a href="<?php echo esc_url( 'https://bulkpublisher.com/pricing/' ); ?>"><?php esc_html_e( 'View Pro plans', 'egariums-bulk-publisher-for-printify' ); ?></a>
+		</div>
 		<details>
 			<summary><?php esc_html_e( 'How the Pro workflow works', 'egariums-bulk-publisher-for-printify' ); ?></summary>
 			<ol>
@@ -113,6 +126,7 @@ function screen() {
 			</ol>
 		</details>
 	</section>
+	</div>
 	</div>
 	<?php
 }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Egariums Bulk Publisher for Printify
  * Description: Select existing Printify products and publish them together to a connected WooCommerce channel.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -25,6 +25,13 @@ add_action( 'admin_menu', __NAMESPACE__ . '\\menu' );
 add_action( 'wp_ajax_egbp_action', __NAMESPACE__ . '\\ajax' );
 
 function menu() {
-	$page = add_submenu_page( 'woocommerce', 'Egariums Bulk Publisher for Printify', 'Egariums Bulk Publisher', 'manage_options', 'egariums-bulk-publisher-for-printify', __NAMESPACE__ . '\\screen' );
+	$page = add_menu_page(
+		__( 'Egariums Bulk Publisher for Printify', 'egariums-bulk-publisher-for-printify' ),
+		__( 'Egariums Publisher', 'egariums-bulk-publisher-for-printify' ),
+		'manage_options',
+		'egariums-bulk-publisher-for-printify',
+		__NAMESPACE__ . '\\screen',
+		'dashicons-upload'
+	);
 	add_action( 'load-' . $page, __NAMESPACE__ . '\\assets' );
 }
